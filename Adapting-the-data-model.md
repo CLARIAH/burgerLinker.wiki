@@ -7,7 +7,8 @@ In this section, we use the following prefixes:
 * `PREFIX civ: <https://iisg.amsterdam/id/civ/>` [(Civil Registries Schema)](https://druid.datalegend.net/LINKS/civ)
 * `PREFIX schema: <https://schema.org/>` [(Schema.org)](https://schema.org/)
 
-For using burgerLinker, it is necessary to represent your data in RDF, according to the CIV model below. 
+For using burgerLinker, it is necessary to represent your data in RDF, according to the CIV model (in Figure below).
+ 
 This data model is composed of three main parts:
 
 * **Person (blue):** This part is only composed of the class `schema:Person`, representing the individuals described in the civil registries. An instance of this class must have a unique identifier (`civ:personID`), a first name (`schema:givenName`), a last name (`schema:lastName`), and a gender (`schema:gender`). All these properties are required for linking persons.
