@@ -9,18 +9,18 @@ In this section, we use the following prefixes:
 
 For using burgerLinker, it is necessary to represent your data in RDF, according to the CIV model (in Figure below).
  
-This data model is composed of three main parts:
+This data model is composed of three parts:
 
 * **Person (blue):** This part is only composed of the class `schema:Person`, representing the individuals described in the civil registries. An instance of this class must have a unique identifier (`civ:personID`), a first name (`schema:givenName`), a last name (`schema:lastName`), and a gender (`schema:gender`). All these properties are required for linking persons.
 
 * **Events (green):** We make a distinction between three different types of events: `civ:Birth`, `civ:Marriage`, and `civ:Death`. These three types of events are all sub-types of the general class `civ:Event`. Being sub-type of `civ:Event` means that these three classes inherit the properties of their general class, i.e. each instance of the class `civ:Birth`, `civ:Marriage`, and `civ:Death` can have the five relations that are associated with `civ:Event`. Out of these five relations, only two are required for linking: a unique event/registration identifier (`civ:registrationID`) and the date of an event (`civ:eventDate`). The remaining three optional relations are used for indicating the date of registration (`civ:registrationDate`), its location (`civ:registrationLocation`) and the event location (`civ:eventLocation`). In this model, a distinction is made between the the date/location of an event and the date/location of its registration in the civil registries, as certain civil registrations can be produced in different dates and locations from where the life event actually happened. 
 
    In addition to these five general relations, each of these three types of events have different relations associated to it:
-  * **civ:Birth:** An instance of this class can have the three properties: `civ:newborn`, `civ:mother`, and `civ:father`. For linking, the newborn must be present in a birth event, in addition to at least one of their parents.
+  * **civ:Birth:** An instance of this class can have the three properties: `civ:newborn`, `civ:mother`, and `civ:father`. For linking, all information regarding the newborn must be present in a birth event, in addition to at least one of their parents.
 
-  * **civ:Marriage:** An instance of this class can also have the six properties: `civ:bride`, `civ:motherBride`, `civ:fatherBride`, `civ:groom`, `civ:motherGroom`, `civ:fatherGroom`. For linking, the bride and groom must be present in a marriage event, in addition to each having at least one of their parents present.
+  * **civ:Marriage:** An instance of this class can also have the six properties: `civ:bride`, `civ:motherBride`, `civ:fatherBride`, `civ:groom`, `civ:motherGroom`, `civ:fatherGroom`. For linking, all information regarding the bride and groom must be present in a marriage event, in addition to at least one parent for each of the bride and groom.
 
-  * **civ:Death:** An instance of this class can also have the four properties: `civ:deceased`, `civ:partner`, `civ:mother` `civ:father`. For linking, the deceased must be present in a death event, in addition to at least one of their parents.
+  * **civ:Death:** An instance of this class can also have the four properties: `civ:deceased`, `civ:partner`, `civ:mother` `civ:father`. For linking, all information regarding the deceased must be present in a death event, in addition to at least one of their parents.
 
 
 * **Location (yellow):** The final part describes the location where each life event has happened and the location where it was registered. In this part, information regarding the municipality, the province, the region, and the country can be available. This part is completely optional, as none of the information regarding the locations of the events and their registrations are used for linking. 
@@ -47,7 +47,7 @@ In this section, we rely on the following example dataset for showing how such a
 In the following, we show how such dataset can be represented as an RDF graph according to the CIV model, described above.
 
 General guidelines:
- * The `mydata` prefix represents an example namespace. When creating your RDF data, it is recommended to change it for a namespace from your institution (e.g. `@prefix mydata: <https://myinstitution.com/dataset/> .`)
+ * The `mydata` prefix refers to an example namespace. When creating your RDF data, it is recommended to change it for a namespace from your institution (e.g. `@prefix mydata: <https://myinstitution.com/dataset/> .`)
  * Every event, independently from its type, must have a unique identifier (i.e. unique IRI and unique value for the property `civ:registrationID`)
  * Every person must have a unique identifier (i.e. unique IRI and unique value for the property `civ:personID`)
  * Dates in RDF are expressed using the following format: `YYYY-MM-DD`
@@ -105,9 +105,9 @@ mydata:person-5 rdf:type schema:Person ;
 
 ```
 
-We used the Turtle syntax to describe these example civil registries, but other RDF syntaxes can also be used. 
+We used the Turtle syntax (.ttl file) to describe these example civil registries, but other RDF syntaxes can also be used. 
 
-For example, here's how `event-1` can be described using the N-Triples syntax, which is probably the most convenient for manually writing conversion scripts.
+For example, here's how `event-1` can be described using the N-Triples syntax, which is probably more convenient when manually writing CSV-to-RDF conversion scripts.
 
 This [article](https://medium.com/wallscope/understanding-linked-data-formats-rdf-xml-vs-turtle-vs-n-triples-eb931dbe9827) provides a nice introduction to the different available RDF syntaxes. 
 
@@ -125,19 +125,19 @@ This [article](https://medium.com/wallscope/understanding-linked-data-formats-rd
 
 Given the format, structure, and size of your dataset, a different range of tools and scripts can be deployed for converting your data to RDF. 
 
-In the following, we describe two ways for converting a CSV dataset to RDF according to the CIV model described above. The CSV dataset that we work with have a similar structure to the one described in the example above.
+In the following, we describe two ways for converting a CSV dataset to RDF according to the CIV model described above. The CSV dataset of Dutch civil registries that we use in [CLARIAH](https://www.clariah.nl/) has a similar structure to the dataset described in the example above.
 
    ### - Option 1: Python script (recommended for large datasets, e.g. > 1 million civil registries)
    
-   Our script for converting a large part of the Dutch civil registries dataset to RDF is publicly [available](https://github.com/CLARIAH/burgerLinker/tree/main/assets/csv-to-rdf/zeeland-dataset) (more than 16 million civil registries).
+   Our script for converting a large part of the Dutch civil registries dataset from CSV to RDF is publicly [available](https://github.com/CLARIAH/burgerLinker/tree/main/assets/csv-to-rdf/zeeland-dataset). The complete dataset is not publicly available for privacy reasons (more than 16 million civil registries), but can be made available upon [request](http://www.datalegend.net/contact/). Instead, we provide in the same directory an [example dataset](https://github.com/CLARIAH/burgerLinker/tree/main/assets/csv-to-rdf/zeeland-dataset) containing three civil registries: one birth, one marriage, and one death. 
+
    
-   This Python script takes as input one CSV file describing the registrations (`registrations.csv`) and one CSV file describing all individuals that are involved in the registrations (`persons.csv`), and returns as output two RDF files in N-Quads syntax. 
+   This provided Python script takes as input one CSV file describing the registrations (`registrations.csv`) and one CSV file describing all individuals that are involved in the registrations (`persons.csv`). It returns as output two RDF files in N-Quads syntax (.nq files). 
 
-An example dataset is also provided with this script, containing three civil registries: one birth, one marriage, and one death. 
 
-Given that burgerLinker requires one input RDF file, these two returned RDF files can be directly merged into one larger file using the following command: 
+Given that burgerLinker requires a single input RDF file, these two returned RDF files can be directly merged into one larger file using the following command using the command line: 
 
-`cat file1.nq file2.nq > merged-file.nq` 
+`cat registrations.nq persons.nq > merged-dataset.nq` 
 
    ### - Option 2: COW (recommended for relatively small datasets)
 
