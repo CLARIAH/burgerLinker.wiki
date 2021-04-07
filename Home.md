@@ -4,4 +4,4 @@ In addition to the [burgerLinker readme](https://github.com/CLARIAH/burgerLinker
 
 Because burgerLinker uses Linked Data as input, some experience with Linked Data conversion is required. More on that can be found in the [COW wiki](https://github.com/CLARIAH/COW/wiki). 
 
-Wiki page [02. Adapting the data model](https://github.com/CLARIAH/burgerLinker/wiki/02.-Adapting-the-data-model) explains how to align your data model to that of burgerLinker.
+After [standardising your data](https://github.com/CLARIAH/burgerLinker/wiki/01.-Data-standardization), wiki page [02. Adapting the data model](https://github.com/CLARIAH/burgerLinker/wiki/02.-Adapting-the-data-model) explains how to align your data model to that of burgerLinker.
