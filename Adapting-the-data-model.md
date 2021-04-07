@@ -128,7 +128,7 @@ In the following, we describe two ways for converting a CSV dataset to RDF accor
 
    ### - Option 1: Python script (recommended for large datasets, e.g. > 1 million civil registries)
    
-   Our script for converting a large part of the Dutch civil registries dataset is publicly available (more than 16 million civil registries).
+   Our script for converting a large part of the Dutch civil registries dataset to RDF is publicly [available](https://github.com/CLARIAH/burgerLinker/tree/main/assets/csv-to-rdf/zeeland-dataset) (more than 16 million civil registries).
    
    This Python script takes as input one CSV file describing the registrations (`registrations.csv`) and one CSV file describing all individuals that are involved in the registrations (`persons.csv`), and returns as output two RDF files in N-Quads syntax. 
 
