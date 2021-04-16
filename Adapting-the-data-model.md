@@ -5,7 +5,7 @@ This wiki guides you through the steps to set up your data to link person observ
 
 In this section, we use the following prefixes:
 * `PREFIX civ: <https://iisg.amsterdam/id/civ/>` [(Civil Registries Schema)](https://druid.datalegend.net/LINKS/civ)
-* `PREFIX schema: <https://schema.org/>` [(Schema.org)](https://schema.org/)
+* `PREFIX schema: <http://schema.org/>` [(Schema.org)](https://schema.org/)
 
 For using burgerLinker, it is necessary to represent your data in RDF, according to the CIV model (in Figure below).
  
@@ -57,7 +57,7 @@ General guidelines:
 @prefix civ: <https://iisg.amsterdam/id/civ/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix schema: <https://schema.org/> .
+@prefix schema: <http://schema.org/> .
 @prefix mydata: <https://mydata.com/example/dataset/> .
 
 mydata:event-1 rdf:type civ:Birth ;
